@@ -1,14 +1,14 @@
-🪙 D24IT143 Token Sale Project
+🪙 D24IT142 Token Sale Project
 This project is a simple Ethereum-based token and token sale system built using Solidity, Truffle, and Ganache.
 The main purpose of this project is to understand how cryptocurrency tokens are created, deployed, and sold on a blockchain network.
-I created a custom ERC20-like token named D24IT143 with the symbol D24, and implemented a token sale smart contract to simulate how tokens are distributed.
+I created a custom ERC20-like token named D24IT142 with the symbol MR, and implemented a token sale smart contract to simulate how tokens are distributed.
 This project helped me learn the fundamentals of blockchain development, smart contracts, and decentralized applications (DApps).
 
 🚀 Project Overview
 🔹 Token Details
-Token Name: D24IT143
-Token Symbol: D24
-Total Supply: 250,000 D24
+Token Name: D24IT142
+Token Symbol: MR
+Total Supply: 250,000 MR
 Blockchain: Ethereum (Local Ganache Network)
 Framework: Truffle
 🔹 Smart Contracts
@@ -62,7 +62,7 @@ truffle compile
 truffle migrate --reset
 
 
-🔍 How to Verify the Token (D24IT143)
+🔍 How to Verify the Token (D24IT142)
 ✅ Method 1: Truffle Console
 truffle console
 
@@ -73,8 +73,8 @@ await token.symbol()
 (await token.totalSupply()).toString()
 
 Expected Output:
-Name: D24IT143
-Symbol: D24
+Name: D24IT142
+Symbol: MR
 Supply: 250000
 
 ✅ Method 2: MetaMask
@@ -110,4 +110,4 @@ Implement real ERC20 standards using OpenZeppelin.
 👤 Author
 Dhaval Varvariya
 Blockchain & Web Development Student
-Token Name: D24IT143 (D24)
+Token Name: D24IT142 (MR)

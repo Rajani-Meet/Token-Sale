@@ -1,7 +1,7 @@
 {
   "name": "token_sale",
   "version": "1.0.0",
-  "description": "D24IT143 Token Sale",
+  "description": "D24IT142 Token Sale",
   "main": "truffle-config.js",
   "directories": {
     "test": "test"
@@ -13,6 +13,6 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "lite-server": "^2.5.4"
+    "lite-server": "^2.6.1"
   }
 }

@@ -4,85 +4,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>D24 Token Sale - Premium Web3 Experience</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js" type="text/javascript"></script>
+    <title>MR Token Sale</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #6366f1;
-            --primary-hover: #4f46e5;
-            --secondary: #ec4899;
-            --bg: #0f172a;
-            --card-bg: rgba(30, 41, 59, 0.7);
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --glass: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Outfit', sans-serif;
+            /* 
+               Palette:
+               #0F2854 - Deep Navy (Background)
+               #1C4D8D - Denim Blue (Card Background)
+               #4988C4 - Steel Blue (Primary / Borders)
+               #BDE8F5 - Pale Cyan (Accents / Highlights)
+            */
+            --bg: #0F2854;
+            --card-bg: #1C4D8D;
+            --primary: #4988C4;
+            --primary-hover: #BDE8F5;
+            --text-main: #ffffff;
+            --text-accent: #BDE8F5;
+            --text-muted: #BDE8F5;
+            --border: #4988C4;
+            --input-bg: #0F2854;
         }
 
         body {
-            background: var(--bg);
-            background-image:
-                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.15) 0px, transparent 50%);
-            color: var(--text);
-            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
             display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
             padding: 20px;
         }
 
         .container {
             width: 100%;
-            max-width: 480px;
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .card {
+            max-width: 460px;
             background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
             padding: 32px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-            transition: 0.5s;
-        }
-
-        .card:hover::before {
-            left: 100%;
         }
 
         .header {
@@ -90,230 +54,220 @@
             margin-bottom: 32px;
         }
 
-        .logo {
-            font-size: 32px;
+        .title {
+            font-size: 28px;
             font-weight: 700;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
             margin-bottom: 8px;
-            letter-spacing: -1px;
+            margin-top: 0;
+            color: var(--text-accent);
         }
 
         .subtitle {
             font-size: 14px;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            opacity: 0.8;
         }
 
-        .stats {
+        /* Wallet Status */
+        .wallet-status {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .wallet-address {
+            font-family: monospace;
+            color: var(--text-accent);
+            background: rgba(189, 232, 245, 0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Stats Row */
+        .stats-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-bottom: 32px;
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
         .stat-item {
-            background: var(--glass);
+            background: var(--input-bg);
+            border: 1px solid var(--border);
             padding: 16px;
-            border-radius: 16px;
+            border-radius: 10px;
             text-align: center;
-            border: 1px solid var(--glass-border);
         }
 
         .stat-value {
-            font-size: 20px;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 18px;
+            display: block;
             margin-bottom: 4px;
+            color: var(--text-accent);
         }
 
         .stat-label {
-            font-size: 12px;
+            font-size: 11px;
             color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
         }
 
+        /* Tabs */
         .tabs {
             display: flex;
-            background: rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            background: var(--input-bg);
             padding: 4px;
-            border-radius: 12px;
-            margin-bottom: 24px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
         }
 
         .tab {
             flex: 1;
-            padding: 10px;
             text-align: center;
+            padding: 10px;
             cursor: pointer;
-            border-radius: 10px;
-            transition: 0.3s;
-            font-weight: 600;
+            border-radius: 8px;
             font-size: 14px;
+            font-weight: 600;
             color: var(--text-muted);
+            transition: 0.3s;
+            opacity: 0.7;
+        }
+
+        .tab:hover {
+            color: var(--text-accent);
+            opacity: 1;
         }
 
         .tab.active {
             background: var(--primary);
             color: white;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            opacity: 1;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
         }
 
+        /* Input Form */
         .input-group {
-            margin-bottom: 24px;
-        }
-
-        .input-label {
-            display: block;
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            margin-left: 4px;
+            margin-bottom: 20px;
         }
 
         .input-wrapper {
             position: relative;
+            display: flex;
+            align-items: center;
         }
 
         input {
             width: 100%;
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
             padding: 16px;
-            color: white;
             font-size: 18px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
             outline: none;
-            transition: 0.3s;
+            color: white;
+            transition: 0.2s;
+            font-weight: 600;
         }
 
         input:focus {
-            border-color: var(--primary);
-            background: rgba(0, 0, 0, 0.3);
+            border-color: var(--text-accent);
+            box-shadow: 0 0 0 1px var(--text-accent);
         }
 
-        .token-symbol {
+        .currency-badge {
             position: absolute;
             right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
+            font-weight: 700;
+            color: var(--text-accent);
+            font-size: 14px;
+        }
+
+        .info-text {
+            font-size: 13px;
             color: var(--text-muted);
-            font-weight: 600;
+            margin-top: 10px;
+            text-align: right;
+            display: flex;
+            justify-content: space-between;
+            opacity: 0.9;
         }
 
         .btn {
             width: 100%;
             padding: 16px;
-            border-radius: 16px;
+            background: var(--primary);
+            color: white;
             border: none;
+            border-radius: 10px;
             font-size: 16px;
             font-weight: 700;
             cursor: pointer;
             transition: 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
         }
 
-        .btn-primary {
-            background: linear-gradient(to right, var(--primary), var(--primary-hover));
-            color: white;
-            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+        .btn:hover {
+            background: var(--primary-hover);
+            color: var(--bg);
+            /* Dark text on light hover looks good */
+            transform: translateY(-1px);
         }
 
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 25px -5px rgba(99, 102, 241, 0.5);
-        }
-
-        .btn-secondary {
-            background: var(--glass);
-            color: white;
-            border: 1px solid var(--glass-border);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
+        .btn:active {
+            transform: translateY(0);
         }
 
         .btn:disabled {
-            opacity: 0.5;
+            background: var(--border);
+            color: rgba(255, 255, 255, 0.5);
             cursor: not-allowed;
-            transform: none !important;
-        }
-
-        .footer {
-            margin-top: 24px;
-            text-align: center;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .status-msg {
-            margin-top: 16px;
-            padding: 12px;
-            border-radius: 12px;
-            font-size: 14px;
-            text-align: center;
-            display: none;
-        }
-
-        .status-success {
-            background: rgba(34, 197, 94, 0.1);
-            color: #4ade80;
-            border: 1px solid rgba(34, 197, 94, 0.2);
-            display: block;
-        }
-
-        .status-error {
-            background: rgba(239, 68, 68, 0.1);
-            color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.2);
-            display: block;
-        }
-
-        .wallet-info {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(0, 0, 0, 0.1);
-            padding: 8px 16px;
-            border-radius: 100px;
-            margin-bottom: 32px;
-            border: 1px solid var(--glass-border);
-        }
-
-        .address {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--primary);
-        }
-
-        .balance {
-            font-size: 13px;
-            color: var(--text-muted);
+            transform: none;
+            box-shadow: none;
         }
 
         .hidden {
-            display: none;
+            display: none !important;
         }
 
-        .progress-bar-container {
-            width: 100%;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 100px;
-            margin: 20px 0;
-            overflow: hidden;
+        /* Status Messages */
+        .message-box {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 500;
         }
 
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            width: 0%;
-            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        .msg-success {
+            background: rgba(189, 232, 245, 0.2);
+            color: #BDE8F5;
+            border: 1px solid #BDE8F5;
+        }
+
+        .msg-error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid #f87171;
+        }
+
+        .msg-info {
+            background: rgba(73, 136, 196, 0.2);
+            color: #BDE8F5;
+            border: 1px solid #4988C4;
         }
     </style>
 </head>
@@ -321,247 +275,205 @@
 <body>
 
     <div class="container">
-        <div class="card">
-            <div class="header">
-                <div class="logo">D24 TOKEN SALE</div>
-                <div class="subtitle">Secure Buy & Sell Portal</div>
-            </div>
-
-            <div id="connect-section" class="text-center">
-                <button id="connect-btn" class="btn btn-primary">
-                    Connect MetaMask
-                </button>
-            </div>
-
-            <div id="app-section" class="hidden">
-                <div class="wallet-info">
-                    <span id="user-address" class="address">0x...</span>
-                    <span id="eth-balance" class="balance">0.00 ETH</span>
-                </div>
-
-                <div class="stats">
-                    <div class="stat-item">
-                        <div id="d24-balance" class="stat-value">0</div>
-                        <div class="stat-label">Your D24</div>
-                    </div>
-                    <div class="stat-item">
-                        <div id="total-sold" class="stat-value">0</div>
-                        <div class="stat-label">Total Sold</div>
-                    </div>
-                </div>
-
-                <div class="progress-bar-container">
-                    <div id="progress-bar" class="progress-bar"></div>
-                </div>
-
-                <div class="tabs">
-                    <div id="buy-tab" class="tab active" onclick="setMode('buy')">BUY</div>
-                    <div id="sell-tab" class="tab" onclick="setMode('sell')">SELL</div>
-                </div>
-
-                <div class="input-group">
-                    <label id="input-label" class="input-label">Enter amount of tokens to buy</label>
-                    <div class="input-wrapper">
-                        <input type="number" id="token-amount" placeholder="0.0" min="1" oninput="updateEstimate()">
-                        <span class="token-symbol">D24</span>
-                    </div>
-                </div>
-
-                <div id="estimate-box" class="input-group" style="margin-top: -12px;">
-                    <div class="stat-label" style="text-align: right;" id="estimate-text">Price: 0.001 ETH per D24</div>
-                </div>
-
-                <button id="action-btn" class="btn btn-primary">
-                    Buy D24 Tokens
-                </button>
-
-                <div id="status-msg" class="status-msg"></div>
-            </div>
+        <div class="header">
+            <h1 class="title">MR Token Sale</h1>
+            <p class="subtitle">Secure Decentralized Exchange</p>
         </div>
 
-        <div class="footer">
-            Made by DHAVAL with love
+        <!-- Connect Wallet Section -->
+        <div id="connect-section" style="text-align: center; padding: 20px 0;">
+            <div style="font-size: 64px; margin-bottom: 20px;">🔹</div>
+            <p class="subtitle" style="margin-bottom: 24px;">Connect your wallet to trade MR tokens</p>
+            <button id="connect-btn" class="btn">Connect Wallet</button>
         </div>
+
+        <!-- App Section (Hidden until connected) -->
+        <div id="app-section" class="hidden">
+
+            <div class="wallet-status">
+                <span style="color: var(--text-muted);">Account</span>
+                <span id="user-address" class="wallet-address">0x00...0000</span>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span id="user-mr-balance" class="stat-value">0 MR</span>
+                    <span class="stat-label">Your Balance</span>
+                </div>
+                <div class="stat-item">
+                    <span id="tokens-sold" class="stat-value">0</span>
+                    <span class="stat-label">Total Sold</span>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div id="tab-buy" class="tab active" onclick="setMode('buy')">Buy</div>
+                <div id="tab-sell" class="tab" onclick="setMode('sell')">Sell</div>
+            </div>
+
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <input type="number" id="amount-input" placeholder="0.0" min="1" step="1">
+                    <span class="currency-badge">MR</span>
+                </div>
+                <div class="info-text">
+                    <span>Rate: 0.001 ETH</span>
+                    <span id="price-estimate">Total: 0 ETH</span>
+                </div>
+            </div>
+
+            <button id="action-btn" class="btn">Buy MR Tokens</button>
+
+            <div id="status-msg" class="message-box hidden"></div>
+        </div>
+
+        <p class="subtitle" style="text-align: center; margin-top: 32px; font-size: 12px; opacity: 0.5;">
+            Contract: <span style="font-family: monospace;">0xd6...d80</span>
+        </p>
     </div>
 
     <script>
-        let provider, signer, tokenContract, saleContract;
-        let mode = 'buy';
+        // Constants (Same as before)
+        const TOKEN_ADDRESS = "0x1b09064af199D2e6cc631A2688A96637acCC5b3B";
+        const SALE_ADDRESS = "0x4571F4cE889ab6200dc9BA68738E14604BcC301E";
         const TOKEN_PRICE = ethers.utils.parseEther("0.001");
-
-        const TOKEN_ADDRESS = "0xe3eAc745F4C2bD9244b526BbBdE63B14f423d163";
-        const SALE_ADDRESS = "0x57ea97e9C41c3E4c6fa015d6De220b008dEc709E";
 
         const TOKEN_ABI = [
             "function balanceOf(address owner) view returns (uint256)",
-            "function symbol() view returns (string)",
-            "function approve(address spender, uint256 value) returns (bool)"
+            "function approve(address spender, uint256 value) returns (bool)",
+            "function allowance(address owner, address spender) view returns (uint256)"
         ];
-
         const SALE_ABI = [
             "function buyTokens(uint256 _numberOfTokens) payable",
             "function sellTokens(uint256 _numberOfTokens)",
-            "function tokensSold() view returns (uint256)",
-            "function tokenPrice() view returns (uint256)"
+            "function tokensSold() view returns (uint256)"
         ];
 
+        let provider, signer, tokenContract, saleContract, userAddress;
+        let mode = 'buy';
+
         async function init() {
-            console.log("Initializing Web3...");
-
-            // Small delay to ensure MetaMask provider is injected
-            await new Promise(resolve => setTimeout(resolve, 500));
-
-            if (typeof window.ethers === 'undefined') {
-                console.error("Ethers.js not loaded.");
-                showStatus("Error: Ethers.js library failed to load. Please check your internet.", "error");
-                return;
-            }
-
-            const isMetaMaskInstalled = window.ethereum && window.ethereum.isMetaMask;
-
-            if (!window.ethereum) {
-                console.error("MetaMask not found.");
-                showStatus("MetaMask not found! If installed, please ensure it's enabled for this site.", "error");
-
-                // Keep the button functional so they can try again after enabling
-                document.getElementById('connect-btn').onclick = async () => {
-                    console.log("Retry connect...");
-                    init();
-                };
-                return;
-            }
-
-            try {
+            if (window.ethereum) {
                 provider = new ethers.providers.Web3Provider(window.ethereum);
-                const accounts = await provider.listAccounts();
-                console.log("Detected accounts:", accounts);
+                document.getElementById('connect-btn').onclick = connect;
+                document.getElementById('action-btn').onclick = executeTransaction;
+                document.getElementById('amount-input').oninput = updateEstimate;
 
-                if (accounts.length > 0) {
-                    console.log("Auto-connecting...");
-                    await connectWallet();
-                } else {
-                    console.log("Waiting for user to click connect.");
-                }
-
-                document.getElementById('connect-btn').onclick = async () => {
-                    console.log("Connect button clicked");
-                    await connectWallet();
-                };
-                document.getElementById('action-btn').onclick = performAction;
-            } catch (e) {
-                console.error("Initialization failed:", e);
-                showStatus("Init error: " + e.message, "error");
+                // Auto connect if permitted
+                const request = await provider.listAccounts();
+                if (request.length > 0) connect();
+            } else {
+                setStatus("MetaMask not found", "error");
             }
         }
 
-        async function connectWallet() {
+        async function connect() {
             try {
-                console.log("Requesting accounts...");
                 await provider.send("eth_requestAccounts", []);
                 signer = provider.getSigner();
-                const address = await signer.getAddress();
-                console.log("Signer address:", address);
-
-                const network = await provider.getNetwork();
-                console.log("Network:", network);
+                userAddress = await signer.getAddress();
 
                 tokenContract = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, signer);
                 saleContract = new ethers.Contract(SALE_ADDRESS, SALE_ABI, signer);
 
-                document.getElementById('user-address').innerText = address.substring(0, 6) + "..." + address.substring(38);
+                document.getElementById('user-address').innerText = userAddress.substring(0, 6) + "..." + userAddress.substring(38);
                 document.getElementById('connect-section').classList.add('hidden');
                 document.getElementById('app-section').classList.remove('hidden');
 
-                showStatus("Connected to " + address.substring(0, 8), "success");
-                updateBalances();
-                setInterval(updateBalances, 5000);
-            } catch (err) {
-                console.error("Connection failed:", err);
-                showStatus("Connection failed: " + err.message, "error");
+                updateData();
+                setInterval(updateData, 5000);
+            } catch (e) {
+                console.error(e);
+                setStatus("Connection failed", "error");
             }
         }
 
-        async function updateBalances() {
-            const address = await signer.getAddress();
-            const ethBalance = await provider.getBalance(address);
-            const d24Balance = await tokenContract.balanceOf(address);
-            const sold = await saleContract.tokensSold();
+        async function updateData() {
+            try {
+                const balance = await tokenContract.balanceOf(userAddress);
+                const sold = await saleContract.tokensSold();
 
-            document.getElementById('eth-balance').innerText = ethers.utils.formatEther(ethBalance).substring(0, 6) + " ETH";
-            document.getElementById('d24-balance').innerText = d24Balance.toString();
-            document.getElementById('total-sold').innerText = sold.toString();
-
-            const progress = (sold.toNumber() / 750000) * 100;
-            document.getElementById('progress-bar').style.width = progress + "%";
+                document.getElementById('user-mr-balance').innerText = balance.toString() + " MR";
+                document.getElementById('tokens-sold').innerText = sold.toString();
+            } catch (e) { console.error(e); }
         }
 
-        function setMode(newMode) {
-            mode = newMode;
-            document.getElementById('buy-tab').classList.toggle('active', mode === 'buy');
-            document.getElementById('sell-tab').classList.toggle('active', mode === 'sell');
-
-            document.getElementById('input-label').innerText = mode === 'buy' ? 'Enter amount of tokens to buy' : 'Enter amount of tokens to sell';
-            document.getElementById('action-btn').innerText = mode === 'buy' ? 'Buy D24 Tokens' : 'Sell D24 Tokens';
+        window.setMode = (m) => {
+            mode = m;
+            document.getElementById('tab-buy').classList.toggle('active', mode === 'buy');
+            document.getElementById('tab-sell').classList.toggle('active', mode === 'sell');
+            document.getElementById('action-btn').innerText = mode === 'buy' ? 'Buy MR Tokens' : 'Sell MR Tokens';
             updateEstimate();
         }
 
         function updateEstimate() {
-            const amount = document.getElementById('token-amount').value || 0;
-            const totalEth = amount * 0.001;
-            document.getElementById('estimate-text').innerText = `Estimated: ${totalEth.toFixed(3)} ETH`;
-        }
-
-        async function performAction() {
-            const amount = document.getElementById('token-amount').value;
-            if (!amount || amount <= 0) {
-                showStatus("Please enter a valid amount", "error");
+            const amt = document.getElementById('amount-input').value;
+            if (!amt) {
+                document.getElementById('price-estimate').innerText = "Total: 0 ETH";
                 return;
             }
+            const cost = amt * 0.001;
+            document.getElementById('price-estimate').innerText = mode === 'buy' ? `Total: ${cost.toFixed(4)} ETH` : `Recieve: ${cost.toFixed(4)} ETH`;
+        }
+
+        async function executeTransaction() {
+            const amt = document.getElementById('amount-input').value;
+            if (!amt || amt <= 0) return setStatus("Invalid amount", "error");
 
             const btn = document.getElementById('action-btn');
             btn.disabled = true;
             btn.innerText = "Processing...";
+            setStatus("Please sign the transaction...", "info");
 
             try {
-                if (mode === 'buy') {
-                    const tx = await saleContract.buyTokens(amount, {
-                        value: TOKEN_PRICE.mul(amount)
-                    });
-                    showStatus("Transaction sent! Waiting for confirmation...", "success");
-                    await tx.wait();
-                    showStatus("Successfully bought " + amount + " D24!", "success");
-                } else {
-                    showStatus("Approving tokens for sale...", "success");
-                    const approveTx = await tokenContract.approve(SALE_ADDRESS, amount);
-                    await approveTx.wait();
+                const amountParams = ethers.BigNumber.from(amt);
 
-                    showStatus("Approval confirmed. Selling tokens...", "success");
-                    const sellTx = await saleContract.sellTokens(amount);
-                    await sellTx.wait();
-                    showStatus("Successfully sold " + amount + " D24!", "success");
+                if (mode === 'buy') {
+                    const value = TOKEN_PRICE.mul(amountParams);
+                    const tx = await saleContract.buyTokens(amountParams, { value: value });
+                    setStatus("Transaction sent. Waiting...", "info");
+                    await tx.wait();
+                    setStatus("Purchase successful!", "success");
+                } else {
+                    const allowance = await tokenContract.allowance(userAddress, SALE_ADDRESS);
+                    if (allowance.lt(amountParams)) {
+                        setStatus("Approving token spend...", "info");
+                        const txApprove = await tokenContract.approve(SALE_ADDRESS, amountParams);
+                        await txApprove.wait();
+                    }
+                    setStatus("Selling tokens...", "info");
+                    const txSell = await saleContract.sellTokens(amountParams);
+                    await txSell.wait();
+                    setStatus("Sale successful!", "success");
                 }
-                updateBalances();
+                document.getElementById('amount-input').value = "";
+                updateData();
+                setTimeout(() => setStatus("", ""), 5000);
             } catch (err) {
                 console.error(err);
-                showStatus("Transaction failed: " + (err.reason || err.message), "error");
+                setStatus("Transaction failed", "error");
             } finally {
                 btn.disabled = false;
-                btn.innerText = mode === 'buy' ? 'Buy D24 Tokens' : 'Sell D24 Tokens';
+                btn.innerText = mode === 'buy' ? 'Buy MR Tokens' : 'Sell MR Tokens';
             }
         }
 
-        function showStatus(msg, type) {
+        function setStatus(msg, type) {
             const el = document.getElementById('status-msg');
+            if (!msg) {
+                el.classList.add('hidden');
+                return;
+            }
             el.innerText = msg;
-            el.className = "status-msg " + (type === 'success' ? 'status-success' : 'status-error');
-            setTimeout(() => {
-                el.className = "status-msg";
-            }, 8000);
+            el.className = 'message-box'; // reset
+            el.classList.remove('hidden');
+            if (type === 'success') el.classList.add('msg-success');
+            if (type === 'error') el.classList.add('msg-error');
+            if (type === 'info') el.classList.add('msg-info');
         }
 
-        window.addEventListener('DOMContentLoaded', init);
+        window.onload = init;
     </script>
-
 </body>
 
 </html>

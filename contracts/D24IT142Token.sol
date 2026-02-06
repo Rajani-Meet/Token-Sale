@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.5.0;
 
-contract D24Token {
-    string  public name = "D24IT143";
-    string  public symbol = "D24";
+contract D24IT142Token {
+    string  public name = "D24IT142";
+    string  public symbol = "MR";
     string  public standard = "D24 Token v1.0";
     uint256 public totalSupply;
 

@@ -3,9 +3,9 @@ pragma solidity  ^0.5.11;
 contract DappToken{
 
     //Name
-    string public name = "D24IT143";
+    string public name = "D24IT142";
     //Symbol
-    string public symbol = "D24";
+    string public symbol = "mr";
     //Standard
     string public standard = 'DApp Token v1.0';
     //Supply

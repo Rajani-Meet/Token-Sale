@@ -1,7 +1,7 @@
-var D24Token = artifacts.require("./D24Token");
-var D24TokenSale = artifacts.require("./D24TokenSale");
+var D24IT142Token = artifacts.require("./D24IT142Token");
+var D24IT142TokenSale = artifacts.require("./D24IT142TokenSale");
 
-contract('D24TokenSale', function (accounts) {
+contract('D24IT142TokenSale', function (accounts) {
     var tokenInstance;
     var tokenSaleInstance;
     var admin = accounts[0];
@@ -11,8 +11,8 @@ contract('D24TokenSale', function (accounts) {
     var numberOfTokens;
 
     it('initializes the contracts with the correct values', async function () {
-        tokenInstance = await D24Token.deployed();
-        tokenSaleInstance = await D24TokenSale.deployed();
+        tokenInstance = await D24IT142Token.deployed();
+        tokenSaleInstance = await D24IT142TokenSale.deployed();
 
         const address = tokenSaleInstance.address;
         assert.notEqual(address, 0x0, 'has contract address');

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>D24 Token Sale - Premium Web3 Experience</title>
+    <title>mr Token Sale - Premium Web3 Experience</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js" type="text/javascript"></script>
     <style>
@@ -322,7 +322,7 @@
     <div class="container">
         <div class="card">
             <div class="header">
-                <div class="logo">D24 TOKEN SALE</div>
+                <div class="logo">mr TOKEN SALE</div>
                 <div class="subtitle">Secure Buy & Sell Portal</div>
             </div>
 
@@ -341,7 +341,7 @@
                 <div class="stats">
                     <div class="stat-item">
                         <div id="d24-balance" class="stat-value">0</div>
-                        <div class="stat-label">Your D24</div>
+                        <div class="stat-label">Your mr</div>
                     </div>
                     <div class="stat-item">
                         <div id="total-sold" class="stat-value">0</div>
@@ -362,16 +362,16 @@
                     <label id="input-label" class="input-label">Enter amount of tokens to buy</label>
                     <div class="input-wrapper">
                         <input type="number" id="token-amount" placeholder="0.0" min="1" oninput="updateEstimate()">
-                        <span class="token-symbol">D24</span>
+                        <span class="token-symbol">mr</span>
                     </div>
                 </div>
 
                 <div id="estimate-box" class="input-group" style="margin-top: -12px;">
-                    <div class="stat-label" style="text-align: right;" id="estimate-text">Price: 0.001 ETH per D24</div>
+                    <div class="stat-label" style="text-align: right;" id="estimate-text">Price: 0.001 ETH per mr</div>
                 </div>
 
                 <button id="action-btn" class="btn btn-primary">
-                    Buy D24 Tokens
+                    Buy mr Tokens
                 </button>
 
                 <div id="status-msg" class="status-msg"></div>
@@ -388,8 +388,8 @@
         let mode = 'buy';
         const TOKEN_PRICE = ethers.utils.parseEther("0.001");
 
-        const TOKEN_ADDRESS = "0xe3eAc745F4C2bD9244b526BbBdE63B14f423d163";
-        const SALE_ADDRESS = "0x57ea97e9C41c3E4c6fa015d6De220b008dEc709E";
+        const TOKEN_ADDRESS = "0xd6e44176C997982ff08C4ecf4fbABECF2A53Fd80";
+        const SALE_ADDRESS = "0xc1C891593722feC013b38078BA58e9064b0a28F2";
 
         const TOKEN_ABI = [
             "function balanceOf(address owner) view returns (uint256)",
@@ -485,7 +485,7 @@
             document.getElementById('sell-tab').classList.toggle('active', mode === 'sell');
 
             document.getElementById('input-label').innerText = mode === 'buy' ? 'Enter amount of tokens to buy' : 'Enter amount of tokens to sell';
-            document.getElementById('action-btn').innerText = mode === 'buy' ? 'Buy D24 Tokens' : 'Sell D24 Tokens';
+            document.getElementById('action-btn').innerText = mode === 'buy' ? 'Buy mr Tokens' : 'Sell mr Tokens';
             updateEstimate();
         }
 
@@ -513,7 +513,7 @@
                     });
                     showStatus("Transaction sent! Waiting for confirmation...", "success");
                     await tx.wait();
-                    showStatus("Successfully bought " + amount + " D24!", "success");
+                    showStatus("Successfully bought " + amount + " mr!", "success");
                 } else {
                     // For selling, we first need to approve the sale contract
                     showStatus("Approving tokens for sale...", "success");
@@ -523,7 +523,7 @@
                     showStatus("Approval confirmed. Selling tokens...", "success");
                     const sellTx = await saleContract.sellTokens(amount);
                     await sellTx.wait();
-                    showStatus("Successfully sold " + amount + " D24!", "success");
+                    showStatus("Successfully sold " + amount + " mr!", "success");
                 }
                 updateBalances();
             } catch (err) {
@@ -531,7 +531,7 @@
                 showStatus("Transaction failed: " + (err.reason || err.message), "error");
             } finally {
                 btn.disabled = false;
-                btn.innerText = mode === 'buy' ? 'Buy D24 Tokens' : 'Sell D24 Tokens';
+                btn.innerText = mode === 'buy' ? 'Buy mr Tokens' : 'Sell mr Tokens';
             }
         }
 

@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.5.0;
 
-import "./D24Token.sol";
+import "./D24IT142Token.sol";
 
-contract D24TokenSale {
+contract D24IT142TokenSale {
     address payable admin;
-    D24Token public tokenContract;
+    D24IT142Token public tokenContract;
     uint256 public tokenPrice;
     uint256 public tokensSold;
 
     event Sell(address _buyer, uint256 _amount);
     event Buy(address _seller, uint256 _amount);
 
-    constructor(D24Token _tokenContract, uint256 _tokenPrice) public {
+    constructor(D24IT142Token _tokenContract, uint256 _tokenPrice) public {
         admin = msg.sender;
         tokenContract = _tokenContract;
         tokenPrice = _tokenPrice;
